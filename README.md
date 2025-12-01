@@ -157,33 +157,8 @@ Your GitHub repository includes:
 
 ---
 
-##  **Assessment**
-
-###  **Oral Presentation (10 min)**
-
-* 5 min: ERD explanation
-* 5 min: SQL demonstration
-
-###  **Practical Exam**
-
-* 1 hour hands-on SQL challenge
-* 15-minute QCM
-
-###  **Success Criteria**
-
-* Clean and normalized ERD
-* Efficient SQL queries
-* Proper use of constraints
-* +70% score on QCM
-* Clear and professional documentation
-
----
-
 ##  Author
 
 Project completed as part of the SQL & Database Architecture module.
 
----
 
-**Thank you for reviewing this project!**
-Feel free to contribute or suggest improvements.
