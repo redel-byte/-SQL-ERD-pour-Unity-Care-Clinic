@@ -143,3 +143,63 @@ CREATE VIEW active_admissions AS
 SELECT *
 FROM admissions
 WHERE discharge_date IS NULL;
+
+
+--//===============================
+--//          les bonus         //
+--//============================
+-- Bonus 1: Patients et leurs médecins traitants
+
+    -- Récupérez les noms des patients et les noms de leurs médecins traitants à partir des tables patients, admissions, et doctors.
+
+    SELECT patients.first_name AS patient_name,doctors.first_name AS doctor_name
+    FROM patients
+    JOIN appointments ON appointments.appointment_id = patients.patient_id
+    JOIN doctors ON doctors.doctor_id = appointments.doctor_id
+
+
+
+    -- Bonus 2: Liste des rendez-vous par département
+
+    -- Récupérez la liste des rendez-vous avec les départements associés.
+    SELECT departments.department_name 
+    FROM departments
+    JOIN doctors ON departments.department_id = doctors.department_id
+    JOIN appointments ON appointments.doctor_id = doctors.doctor_id
+
+    -- Bonus 3: Médicaments prescrits par médecin
+
+    -- Listez les médicaments prescrits par chaque médecin.
+
+    SELECT doctors.first_name AS doctor_name,medications.medication_name
+    FROM doctors
+    JOIN appointments ON appointments.doctor_id = doctors.doctor_id
+    JOIN prescriptions ON prescriptions.patient_id = appointments.patient_id
+    JOIN medications ON medications.medication_id = prescriptions.medication_id;
+   
+   -- Bonus 4: Admissions et leurs chambres associées
+
+    -- Récupérez les informations des admissions et des chambres où les patients sont placés.
+
+    SELECT 
+    patients.first_name AS patient_name,
+    admissions.admission_date,
+    admissions.discharge_date,
+    rooms.room_number
+    FROM patients
+    JOIN admissions ON admissions.patient_id = patients.patient_id
+    JOIN rooms ON rooms.room_id = admissions.room_id;
+
+
+    -- Bonus 5: Statistiques des patients par département
+
+    -- Comptez le nombre de patients associés à chaque département via leurs admissions.
+    SELECT d.department_name, count(patients.patient_id) AS total_patient
+    FROM departments as d
+    JOIN doctors ON doctors.department_id = d.department_id
+    JOIN appointments ON appointments.doctor_id    = doctors.doctor_id
+    JOIN patients ON patients.patient_id = appointments.patient_id 
+    JOIN admissions ON admissions.patient_id = patients.patient_id
+    GROUP BY d.department_id
+
+
